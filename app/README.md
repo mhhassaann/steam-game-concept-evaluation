@@ -1,13 +1,3 @@
----
-title: Steam Game Concept Evaluator
-emoji: 🎮
-colorFrom: blue
-colorTo: green
-sdk: docker
-app_port: 8501
-pinned: false
----
-
 # Steam Game Concept Evaluator
 
 Estimates how likely a game concept is to be well received on Steam (at least 80% positive reviews among games with at least 50 reviews), shows the strengths and risks of the concept, and suggests additions that did well in similar games.

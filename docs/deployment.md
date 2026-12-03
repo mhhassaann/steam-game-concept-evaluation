@@ -1,21 +1,32 @@
-# Deploying the app to Hugging Face Spaces
+# Deploying the app to Streamlit Community Cloud
 
-The `app/` folder is self-contained: app, Dockerfile, requirements, model files, result tables and charts. Hugging Face's built-in Streamlit option is deprecated, so the app uses a **Docker** Space.
+The app is deployed straight from this GitHub repository. (Hugging Face was the first plan, but its Docker option needed payment.)
 
-## Upload through the website
+**Live app:** https://steam-game-concept-evaluation.streamlit.app/
 
-1. Sign in at huggingface.co and choose **New Space**.
-2. Give it a name, choose **Docker** as the SDK, and set it to **Public**.
-3. Open **Files**, then **Add file**, then **Upload files**.
-4. Upload everything **inside** `app/` (not the folder itself), including `model/`, `results/` and `assets/`. Replace the default `README.md`.
-5. Wait for the build to finish, then open the **App** tab.
+## Steps
+
+1. Sign in at https://share.streamlit.io with the GitHub account that owns the repository.
+2. Click **Create app**, then choose that you already have an app.
+3. Fill in:
+   - Repository: `mhhassaann/steam-game-concept-evaluation`
+   - Branch: `main`
+   - Main file path: `app/app.py`
+4. Under **Advanced settings**, choose Python **3.12**.
+5. Click **Deploy** and wait for the app to start.
+
+Dependencies are read from `app/requirements.txt`, which sits next to the entry file and takes priority over the one in the repository root.
 
 ## Check
 
-Enter genres *Indie, RPG*; tags *Pixel Graphics, Story Rich, 2D*; category *Single-player*; price 14.99; 30 achievements; 6 languages; Windows and Mac. The score should be **72%**.
+Enter genres *Indie, RPG*; tags *Pixel Graphics, Story Rich, 2D*; feature *Single-player*; price 14.99; 30 achievements; 6 supported languages; 0 voiced languages; Windows and Mac. The score should be **72%**.
+
+## Updating
+
+Pushing a new commit to `main` updates the app.
 
 ## Notes
 
-- The app listens on port 8501 (`app_port` in `app/README.md`).
 - Keep `scikit-learn==1.6.1`: the saved model was created with that version.
-- If the build fails, read the build log in the Space.
+- If it fails, read the log panel on the right of the app page.
+- `app/Dockerfile` is kept for hosting on a Docker platform later; Community Cloud does not use it.

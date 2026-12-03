@@ -2,6 +2,8 @@
 
 Estimates how likely a **pre-launch game concept** is to be well received on Steam, shows what helps or hurts it, and suggests additions that did well in similar games.
 
+**Live app:** https://steam-game-concept-evaluation.streamlit.app/
+
 *Well received* means at least 80% positive reviews, among games with at least 50 reviews. This is supervised binary classification on tabular data.
 
 ## Project structure

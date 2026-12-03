@@ -204,7 +204,7 @@ with tab_predict:
             c1, c2 = st.columns(2)
             price = c1.number_input("Price (USD, 0 = free)", min_value=0.0, max_value=500.0, value=14.99, step=0.5)
             achievements = c2.number_input("Number of achievements", min_value=0, max_value=1000, value=20)
-            languages = c1.number_input("Supported languages", min_value=0, max_value=110, value=3)
+            languages = c1.number_input("Supported languages", min_value=1, max_value=110, value=3)
             audio_languages = c2.number_input("Languages with full voice", min_value=0, max_value=110, value=0)
             age = c1.number_input("Age rating (0 = none)", min_value=0, max_value=21, value=0)
             st.write("Platforms")
@@ -215,10 +215,25 @@ with tab_predict:
         submitted = st.form_submit_button("Estimate reception", type="primary")
 
     if submitted:
-        st.session_state["result"] = {"genres": genres, "tags": tags, "categories": categories, "price": price,
-                                      "achievements": achievements, "languages": languages,
-                                      "audio_languages": audio_languages, "windows": windows, "mac": mac,
-                                      "linux": linux, "required_age": age}
+        # The model returns a number for any input, so we check that the concept is a real one first
+        problems = []
+        if not genres:
+            problems.append("Choose at least one **genre**.")
+        if not tags:
+            problems.append("Choose at least one **tag**.")
+        if not (windows or mac or linux):
+            problems.append("Choose at least one **platform**.")
+        if audio_languages > languages:
+            problems.append("**Languages with full voice** cannot be more than **supported languages**.")
+
+        if problems:
+            st.session_state.pop("result", None)
+            st.error("Please complete the concept:\n\n" + "\n".join(f"- {p}" for p in problems))
+        else:
+            st.session_state["result"] = {"genres": genres, "tags": tags, "categories": categories, "price": price,
+                                          "achievements": achievements, "languages": languages,
+                                          "audio_languages": audio_languages, "windows": windows, "mac": mac,
+                                          "linux": linux, "required_age": age}
 
     if "result" not in st.session_state:
         st.info("Fill in the concept above and press **Estimate reception**.")

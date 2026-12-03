@@ -1,0 +1,11 @@
+Mistake,Game,Predicted chance (%),Real positive reviews (%),Reviews
+False positive,Rain City,97.0,61.1,131
+False positive,2064: Read Only Memories,96.0,79.6,1645
+False positive,My Lovely Daughter,96.0,69.9,1261
+False positive,Kitchen Crisis,95.0,75.9,316
+False positive,Narita Boy,94.0,78.0,1632
+False negative,Figure Adventure,6.0,86.3,904
+False negative,Anarchy Online,7.0,82.8,268
+False negative,The Lord of the Rings Online™,9.0,81.4,20995
+False negative,异世界生存指南,12.0,82.8,244
+False negative,CHEMISTS: Area of infection,12.0,81.2,69

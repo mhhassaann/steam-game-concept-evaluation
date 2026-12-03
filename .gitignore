@@ -1,0 +1,21 @@
+# datasets: too large for GitHub; see data/README.md
+data/*
+!data/README.md
+games.csv
+cleaned_games.csv
+
+# local environments and caches
+.venv/
+.venv-app/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.claude/
+
+# kept on this computer only
+notes/
+archive/
+
+# generated files
+app_files/
+*.zip

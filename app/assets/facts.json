@@ -1,0 +1,10 @@
+{
+  "raw_rows": 130100,
+  "raw_columns": 40,
+  "clean_games": 30149,
+  "train": 19295,
+  "validation": 4824,
+  "test": 6030,
+  "features": 382,
+  "good_share": 0.552323460147932
+}

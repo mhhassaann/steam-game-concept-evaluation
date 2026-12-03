@@ -1,0 +1,10 @@
+# Notebooks, chart script and app. The app alone only needs app/requirements.txt
+streamlit==1.68.0
+scikit-learn==1.6.1
+numpy>=2.0
+pandas>=2.2
+scipy
+joblib
+matplotlib
+seaborn
+jinja2

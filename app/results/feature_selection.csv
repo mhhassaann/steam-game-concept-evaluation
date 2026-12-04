@@ -1,0 +1,16 @@
+Technique,Model,Subset 1,Subset 2,Subset 3,All 382
+Chi-square (50 / 100 / 200),Logistic Regression,0.718,0.725,0.736,0.740
+Chi-square (50 / 100 / 200),Decision Tree,0.690,0.685,0.682,0.679
+Chi-square (50 / 100 / 200),Random Forest,0.722,0.736,0.748,0.755
+Chi-square (50 / 100 / 200),Gradient Boosting,0.721,0.737,0.752,0.760
+Chi-square (50 / 100 / 200),Naive Bayes,0.708,0.707,0.711,0.709
+L1 (36 / 80 / 181),Logistic Regression,0.713,0.736,0.740,0.740
+L1 (36 / 80 / 181),Decision Tree,0.687,0.685,0.684,0.679
+L1 (36 / 80 / 181),Random Forest,0.730,0.750,0.753,0.755
+L1 (36 / 80 / 181),Gradient Boosting,0.731,0.756,0.759,0.760
+L1 (36 / 80 / 181),Naive Bayes,0.705,0.719,0.715,0.709
+Forest importance (50 / 100 / 200),Logistic Regression,0.717,0.732,0.738,0.740
+Forest importance (50 / 100 / 200),Decision Tree,0.683,0.682,0.679,0.679
+Forest importance (50 / 100 / 200),Random Forest,0.739,0.749,0.755,0.755
+Forest importance (50 / 100 / 200),Gradient Boosting,0.739,0.754,0.759,0.760
+Forest importance (50 / 100 / 200),Naive Bayes,0.702,0.704,0.707,0.709

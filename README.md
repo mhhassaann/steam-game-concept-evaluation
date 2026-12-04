@@ -1,6 +1,6 @@
 # Steam Game Concept Evaluator
 
-Estimates how likely a **pre-launch game concept** is to be well received on Steam, shows what helps or hurts it, and suggests additions that did well in similar games.
+Estimates how likely a **pre-launch game concept** is to be well received on Steam, shows what helps or hurts it, reads the premise from a short description, and suggests additions that did well in similar games.
 
 **Live app:** https://steam-game-concept-evaluation.streamlit.app/
 
@@ -27,9 +27,13 @@ data/         Dataset download instructions (the CSV files are not in the reposi
 3. **EDA** on the training part.
 4. **Feature extraction:** 382 numeric inputs (tags, categories, genres, price, achievements, languages, platforms).
 5. **Models:** five algorithms with default and tuned settings (5-fold cross-validation).
-6. **Evaluation** and model choice, then the app.
+6. **Feature selection:** chi-square, L1 and random forest importance, compared across subsets.
+7. **Feature engineering:** price bands and counts, similar games, description text, each compared before and after.
+8. **Evaluation** of the final model, then the app.
 
 ## Results (test set)
+
+First round, 382 inputs:
 
 | Model | ROC-AUC | Accuracy | F1 |
 |---|---|---|---|
@@ -39,7 +43,16 @@ data/         Dataset download instructions (the CSV files are not in the reposi
 | Naive Bayes | 0.712 | 0.660 | 0.684 |
 | Decision Tree | 0.684 | 0.645 | 0.666 |
 
-Logistic Regression was chosen because every input has a readable weight and it overfits very little. Always predicting "well received" would be right 55% of the time.
+Logistic Regression was chosen because every input has a readable weight and it overfitted very little. Always predicting "well received" would be right 55% of the time.
+
+**Final model** (Logistic Regression with the first inputs, the good rate of the 25 most similar training games, and 5,000 TF-IDF description words):
+
+| Version | ROC-AUC | Accuracy | F1 | Train ROC-AUC |
+|---|---|---|---|---|
+| First (382 inputs) | 0.745 | 0.681 | 0.717 | 0.757 |
+| **Final** | **0.765** | **0.698** | **0.731** | 0.831 |
+
+The final model overfits more. The five algorithms were not compared on the final inputs.
 
 ## Run the app locally
 
@@ -48,6 +61,8 @@ cd app
 pip install -r requirements.txt
 streamlit run app.py
 ```
+
+To rebuild the saved model and charts (needs the files in `data/`): `python app/build_model.py`, then `python app/make_assets.py`.
 
 ## Run the notebooks
 
@@ -59,11 +74,13 @@ Open them in Google Colab or Jupyter. Notebook 1 needs `games.csv` and saves `cl
 - Tags, categories and prices show their values when the data was collected, so some information from after launch may remain.
 - Results are associations, not causes. Suggestions do not guarantee better reviews.
 - The split is random, so it does not test predictions for future releases.
+- Games with few tags were well received far less often, partly because players add tags after launch.
+- The description is read as a list of words from published store pages; it cannot judge a story.
 - The test games were also looked at in earlier experiments, before the split was reorganised.
 
 ## Status
 
-Planned next: feature selection and feature engineering stages.
+The notebooks cover cleaning, EDA, extraction and the five models. Feature selection and engineering results are shown in the app and still need to be added to the notebooks.
 
 ## Deployment
 

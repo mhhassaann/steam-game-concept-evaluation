@@ -11,7 +11,8 @@
     "Linux",
     "genres_text",
     "tags_text",
-    "categories_text"
+    "categories_text",
+    "About the game"
   ],
   "genres": [
     "Action",
@@ -393,14 +394,18 @@
     "VR Supported"
   ],
   "train_good_rate": 0.5523192536926665,
-  "test_roc_auc": 0.7449319933364247,
-  "test_accuracy": 0.6807628524046434,
+  "min_words": 100,
+  "neighbours": 25,
+  "inputs": 5383,
+  "test_roc_auc": 0.7650154292888312,
+  "test_accuracy": 0.6978441127694859,
   "min_reviews": 50,
   "versions": {
-    "python": "3.13.18",
+    "python": "3.12.15",
     "scikit-learn": "1.6.1",
-    "numpy": "2.4.6",
-    "pandas": "2.2.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
     "joblib": "1.6.0"
-  }
+  },
+  "min_tags": 5
 }

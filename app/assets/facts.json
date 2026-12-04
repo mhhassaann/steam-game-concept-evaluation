@@ -5,6 +5,6 @@
   "train": 19295,
   "validation": 4824,
   "test": 6030,
-  "features": 382,
+  "features": 5383,
   "good_share": 0.552323460147932
 }

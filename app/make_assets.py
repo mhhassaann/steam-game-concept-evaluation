@@ -6,6 +6,7 @@ Uses the same split and the same best model settings as Notebook 2.
 """
 import csv
 import json
+import sys
 from pathlib import Path
 
 import joblib
@@ -407,7 +408,7 @@ for ax, (name, p) in zip(axes.ravel(), proba.items()):
     ax.grid(False)
 axes.ravel()[-1].axis("off")
 save("confusion_matrices", "Test set (6,030 games). Top-left and bottom-right are correct predictions. For the "
-     "chosen model, false positives (predicted good, actually not) are the more common mistake.")
+     "first-round Logistic Regression, false positives (predicted good, actually not) are the more common mistake.")
 
 fig, axes = plt.subplots(1, 2, figsize=(14, 5.5))
 for name, p in proba.items():
@@ -419,7 +420,7 @@ axes[0].legend(loc="lower right")
 axes[1].axhline(y["test"].mean(), color="black", linestyle="--", label="Guessing")
 axes[1].set_title("Precision-recall curves (test set)")
 axes[1].legend(loc="lower left")
-save("roc_pr", "All models beat guessing. Gradient Boosting and Random Forest are highest, Logistic Regression is "
+save("roc_pr", "First round (382 inputs). All models beat guessing. Gradient Boosting and Random Forest are highest, Logistic Regression is "
      "close behind, and the Decision Tree is weakest.")
 
 fit = pd.DataFrame({name: {part.title(): roc_auc_score(y[part], m.predict_proba(X[part])[:, 1])
@@ -428,19 +429,25 @@ ax = fit.plot.bar(figsize=(12, 4.5), rot=0, color=[BLUE, "#dd8452", GREEN])
 ax.set_ylim(0.5, 1)
 ax.set_title("Overfitting check: ROC-AUC on train, validation and test")
 gaps = fit["Train"] - fit["Test"]
-save("fit", f"Random Forest has the largest train-test gap ({gaps['Random Forest']:.2f}), a sign of overfitting. "
+save("fit", f"First round (382 inputs). Random Forest has the largest train-test gap ({gaps['Random Forest']:.2f}), a sign of overfitting. "
      f"Logistic Regression has a very small gap ({gaps['Logistic Regression']:.2f}).")
 
-plt.figure(figsize=(6.5, 5.5))
-CalibrationDisplay.from_predictions(y["test"], proba["Logistic Regression"], n_bins=10, strategy="quantile",
-                                    name="Logistic Regression", ax=plt.gca())
-plt.title("Calibration of the chosen model")
-save("calibration", "Points close to the diagonal mean the shown percentages are trustworthy: when the model says "
-     "about 70%, about 70% of such games are well received.")
+# the remaining charts are about the final model (built by build_model.py)
+sys.path.insert(0, str(APP))
+final = joblib.load(APP / "model" / "model.joblib")
+final_X = X["test"].assign(**{"About the game": parts["test"]["About the game"]})
+final_proba = final.predict_proba(final_X)[:, 1]
 
-# error analysis for the chosen model
+plt.figure(figsize=(6.5, 5.5))
+CalibrationDisplay.from_predictions(y["test"], final_proba, n_bins=10, strategy="quantile",
+                                    name="Final model", ax=plt.gca())
+plt.title("Calibration of the final model")
+save("calibration", "Points close to the diagonal mean the shown percentages are trustworthy: when the model says "
+     "about 70%, about 70% of such games should be well received.")
+
+# error analysis for the final model
 errors = parts["test"][["Name", "genres_text", "ref_positive_ratio", "ref_total_reviews", "good"]].copy()
-errors["probability"] = proba["Logistic Regression"]
+errors["probability"] = final_proba
 errors["wrong"] = ((errors["probability"] >= 0.5).astype(int) != errors["good"]).astype(int)
 close = (errors["ref_positive_ratio"] - 0.80).abs() <= 0.05
 by_genre = (errors.assign(genre=errors["genres_text"].str.split("|")).explode("genre")
@@ -469,8 +476,8 @@ confident = pd.DataFrame({"Mistake": confident["Mistake"], "Game": confident["Na
 confident.to_csv(OUT / "confident_mistakes.csv", index=False)
 
 # weights of the chosen model
-prep = models["Logistic Regression"].named_steps["prep"]
-weights = pd.Series(models["Logistic Regression"].named_steps["model"].coef_[0], index=prep.get_feature_names_out())
+prep = final.named_steps["prep"]
+weights = pd.Series(final.named_steps["model"].coef_[0], index=prep.get_feature_names_out())
 weights = weights[[n for n in weights.index if n.startswith(("genres", "tags", "categories"))]]
 weights.index = [{"genres": "Genre: ", "tags": "Tag: ", "categories": "Category: "}[n.split("__")[0]]
                  + n.split("__", 1)[1] for n in weights.index]
@@ -478,7 +485,7 @@ top = pd.concat([weights.nsmallest(10), weights.nlargest(10).sort_values()])
 plt.figure(figsize=(10, 7.5))
 plt.barh(top.index, top.values, color=[GREEN if v > 0 else RED for v in top.values])
 plt.axvline(0, color="black", linewidth=0.8)
-plt.title("Largest label weights in the chosen model")
+plt.title("Largest label weights in the final model")
 plt.xlabel("Weight (log-odds)")
 save("weights", "Green labels push the predicted chance up and red labels push it down. These are associations, "
      "not causes, and some categories are set by Steam rather than chosen by developers.")

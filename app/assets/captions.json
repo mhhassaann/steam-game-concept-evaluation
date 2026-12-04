@@ -18,10 +18,10 @@
   "correlation": "No numeric input is strongly related to the target (all between -0.07 and 0.10).",
   "scatter": "Each dot is a game (sample of 5,000). Every group has games both above and below the 80% line, so price, achievements or languages alone say little about reception. The text above each group shows the share of well-received games.",
   "leakage": "Leakage check: trading cards rise from 16% to 47% and tag counts from 13.7 to 18.3 as games get more reviews. Trading cards and tag count are therefore not inputs.",
-  "confusion_matrices": "Test set (6,030 games). Top-left and bottom-right are correct predictions. For the chosen model, false positives (predicted good, actually not) are the more common mistake.",
-  "roc_pr": "All models beat guessing. Gradient Boosting and Random Forest are highest, Logistic Regression is close behind, and the Decision Tree is weakest.",
-  "fit": "Random Forest has the largest train-test gap (0.15), a sign of overfitting. Logistic Regression has a very small gap (0.01).",
-  "calibration": "Points close to the diagonal mean the shown percentages are trustworthy: when the model says about 70%, about 70% of such games are well received.",
-  "errors": "Overall error rate 31.9%. Games close to the 80% line are wrong much more often (44.6% vs 27.8%).",
+  "confusion_matrices": "Test set (6,030 games). Top-left and bottom-right are correct predictions. For the first-round Logistic Regression, false positives (predicted good, actually not) are the more common mistake.",
+  "roc_pr": "First round (382 inputs). All models beat guessing. Gradient Boosting and Random Forest are highest, Logistic Regression is close behind, and the Decision Tree is weakest.",
+  "fit": "First round (382 inputs). Random Forest has the largest train-test gap (0.15), a sign of overfitting. Logistic Regression has a very small gap (0.01).",
+  "calibration": "Points close to the diagonal mean the shown percentages are trustworthy: when the model says about 70%, about 70% of such games should be well received.",
+  "errors": "Overall error rate 30.2%. Games close to the 80% line are wrong much more often (43.5% vs 25.9%).",
   "weights": "Green labels push the predicted chance up and red labels push it down. These are associations, not causes, and some categories are set by Steam rather than chosen by developers."
 }

@@ -1,0 +1,7 @@
+# Colours the app's design is built on (see style.css). Keeps it light for visitors who use dark mode.
+[theme]
+base = "light"
+primaryColor = "#2f5d8a"
+backgroundColor = "#d6d7d2"
+secondaryBackgroundColor = "#e4e5e0"
+textColor = "#1b2126"

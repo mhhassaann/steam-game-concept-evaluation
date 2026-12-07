@@ -24,7 +24,9 @@ streamlit run app.py
 | `model/reference_games.joblib` | Training games used for genre comparisons and suggestions |
 | `model/topics.joblib` | NMF topics, used only to summarise a description |
 | `random_concepts.py` | Made-up concepts for the random button |
-| `update.md` | Text of the Project update tab (open with `?tab=update`) |
+| `update.md` | Text of the Update page (open with `?tab=update`) |
+| `style.css`, `.streamlit/config.toml` | The app's design and colours |
+| `steam_logo.png` | Header logo (a Valve trademark; this project is not affiliated with Valve) |
 | `features.py` | The similar-games feature; needed to load the model |
 | `build_model.py` | Trains the final model and saves `model/` and test results |
 | `results/` | Model comparison, test results, confusion matrix |

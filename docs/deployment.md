@@ -19,7 +19,7 @@ Dependencies are read from `app/requirements.txt`, which sits next to the entry 
 
 ## Check
 
-Press **Fill in an example description**, then enter genres *Indie, RPG*; tags *Pixel Graphics, Story Rich, 2D, Exploration, Puzzle*; feature *Single-player*; price 14.99; 30 achievements; 6 supported languages; 0 voiced languages; Windows and Mac. The score should be **87%**.
+On the **Evaluate** page press **Use example text**, then enter genres *Indie, RPG*; tags *Pixel Graphics, Story Rich, 2D, Exploration, Puzzle*; feature *Single-player*; price 14.99; 30 achievements; 6 supported languages; 0 voiced languages; Windows and Mac. The score should be **87%**.
 
 ## Updating
 

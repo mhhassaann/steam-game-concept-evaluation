@@ -35,7 +35,7 @@ def load_artifacts():
     topics = joblib.load(BASE / "model" / "topics.joblib")
     results = {name: pd.read_csv(BASE / "results" / f"{name}.csv")
                for name in ("model_comparison", "test_metrics", "confusion_matrix", "feature_selection",
-                            "feature_engineering", "first_vs_final")}
+                            "feature_engineering", "first_vs_final", "boosting_check")}
     prep = model.named_steps["prep"]
     return {"model": model, "info": info, "average_z": average_z, "reference": reference,
             "topics": topics,
@@ -260,6 +260,8 @@ with tab_overview:
         "- No single number (price, achievements, languages) predicts reception well on its own.\n"
         "- Adding how similar games were received, and the description words, raised test ROC-AUC from 0.745 to "
         "0.765, at the cost of more overfitting.\n"
+        "- Similar games' playtime and five extra store details added nothing, and Gradient Boosting did not "
+        "clearly beat Logistic Regression on the final inputs.\n"
         "- Games close to the 80% line are the hardest to classify.")
 
 # ------------------------------------------------ predict
@@ -513,12 +515,27 @@ with tab_models:
              "description experiments were run with Logistic Regression only.")
     st.dataframe(results["feature_engineering"], hide_index=True, width="stretch", column_config={
         c: st.column_config.NumberColumn(format="%.4f") for c in ["Before", "After"]})
+    st.caption("Playtime and player counts of the game itself exist only after launch, so only the averages of "
+               "similar past games were tried. The five extra store details are description length, number of "
+               "screenshots, website, support email and release month. For playtime, Gradient Boosting was run "
+               "without the description words.")
+
+    st.header("Gradient Boosting on the final inputs")
+    st.write("Gradient Boosting scored highest in the first round, so it was checked again with the newer inputs "
+             "(5-fold cross-validation, training data).")
+    st.dataframe(results["boosting_check"], hide_index=True, width="stretch",
+                 column_config={"CV ROC-AUC": st.column_config.NumberColumn(format="%.4f")})
+    st.write("Description words did not help Gradient Boosting. Its best result is only 0.003 above Logistic "
+             "Regression, too little to give up the explanation of each score, so the model was not changed.")
 
     st.header("Final model: Logistic Regression")
     st.write(f"{info['inputs']:,} inputs: the first 382, the good rate of the {info['neighbours']} most similar "
              "training games, and 5,000 description words (TF-IDF). `C = 0.3`. The test set was used once for this "
              "model, after the settings were fixed.")
     st.dataframe(results["first_vs_final"], hide_index=True, width="stretch")
+    st.caption("The final model's training score of 0.831 is a little too high, because each training game can "
+               "count itself among its similar games when scored again. Computed without that, it is 0.817. "
+               "Validation and test scores are not affected.")
     st.dataframe(results["test_metrics"], hide_index=True, width="stretch", column_config={
         c: st.column_config.NumberColumn(format="%.3f") for c in results["test_metrics"].columns[1:]})
     matrix = results["confusion_matrix"][["Predicted not good", "Predicted good"]].to_numpy()
@@ -550,7 +567,7 @@ with tab_limits:
         "- The inputs say little about **game quality**, such as polish, marketing or timing.\n"
         "- The data was split at random, so it does not test predictions for **future releases**.\n"
         "- The test games were also looked at in earlier experiments, before the split was reorganised.\n"
-        "- The final model **overfits** more than the first one (ROC-AUC 0.83 on training, 0.77 on test).\n"
+        "- The final model **overfits** more than the first one (ROC-AUC 0.82 on training, 0.77 on test).\n"
         "- Games with **few tags** were well received far less often (19% with 0 to 3 tags, 62% with 16 or more). "
         "Tags are partly added by players after launch, so this carries after-launch information. A concept with "
         "very few tags can score unfairly low, so the app asks for at least 5. This reduces the problem but does "
@@ -560,8 +577,8 @@ with tab_limits:
         "- It counts **words**. It cannot judge whether a story is good, original or well written, and a "
         "description that is not in English will not be understood.\n"
         "- \"Similar games\" can include games released **later** than a comparable past launch.\n"
-        "- The description experiments were tested with Logistic Regression only, so the five algorithms were not "
-        "compared on the final inputs.\n"
+        "- On the final inputs only Logistic Regression and Gradient Boosting were compared, not all five "
+        "algorithms.\n"
         "- Suggestions come from a model that mostly scores inputs separately, so unusual combinations may not "
         "make sense for a real game.")
 
@@ -601,6 +618,7 @@ with tab_update:
     short = {"Price bands + genre and category counts": "Price bands",
              "Similar games' good rate (25 neighbours)": "Similar games",
              "Similar games' player counts": "Player counts", "Description: 20 NMF topics": "Topics",
+             "Similar games' playtime": "Playtime", "Five extra store details": "Store details",
              "Description: TF-IDF 5000 words": "Words", "Description: TF-IDF words + 20 topics": "Words+topics"}
     st.bar_chart(engineering.assign(Input=engineering["Experiment"].map(short)), x="Input",
                  y="Change in CV ROC-AUC", horizontal=True, sort=False)
@@ -608,7 +626,13 @@ with tab_update:
     st.dataframe(engineering.drop(columns="Model"), hide_index=True, width="stretch", column_config={
         c: st.column_config.NumberColumn(format="%.4f") for c in ["Before", "After", "Change in CV ROC-AUC"]})
 
-    st.markdown("#### 5. Final model on the test set")
+    st.markdown("#### 5. Gradient Boosting checked again")
+    st.dataframe(results["boosting_check"], hide_index=True, width="stretch",
+                 column_config={"CV ROC-AUC": st.column_config.NumberColumn(format="%.4f")})
+    st.caption("Cross-validation on the training data. Logistic Regression is the chosen model; no Gradient Boosting "
+               "version was clearly better.")
+
+    st.markdown("#### 6. Final model on the test set")
     st.dataframe(results["confusion_matrix"], hide_index=True, width="stretch")
     c1, c2 = st.columns(2)
     with c1:

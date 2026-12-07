@@ -4,7 +4,8 @@
 - **Data:** cleaned 130,100 raw rows down to 30,149 games and explored them.
 - **Models:** compared five algorithms, with default and tuned settings. Logistic Regression was chosen because its scores can be explained.
 - **Feature selection:** tried chi-square, L1 and random forest importance. No smaller set improved Logistic Regression.
-- **Feature engineering:** added how similar games were received and words from the game description. Price bands, counts and player numbers did not help.
+- **Feature engineering:** added how similar games were received and words from the game description. Price bands, counts, similar games' player numbers and playtime, and five extra store details did not help.
+- **Second check:** Gradient Boosting was tried again on the newer inputs. It did not clearly beat Logistic Regression, so the model is unchanged.
 - **App:** now takes a short description, shows strengths, risks and suggestions, and has a random concept button for testing.
 
 **Result (test set, Logistic Regression)**

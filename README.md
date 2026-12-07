@@ -52,7 +52,9 @@ Logistic Regression was chosen because every input has a readable weight and it 
 | First (382 inputs) | 0.745 | 0.681 | 0.717 | 0.757 |
 | **Final** | **0.765** | **0.698** | **0.731** | 0.831 |
 
-The final model overfits more. The five algorithms were not compared on the final inputs.
+The final model overfits more. Its training score of 0.831 is slightly inflated, because a training game can count itself among its similar games when scored again; computed without that it is 0.817.
+
+Later checks (cross-validation on training data) did not change the model: similar games' playtime and five extra store details added nothing, and Gradient Boosting on the newer inputs was not clearly better (0.751 with description words, 0.758 without, against 0.755). Only these two algorithms were compared on the final inputs.
 
 ## Run the app locally
 
@@ -66,7 +68,7 @@ To rebuild the saved model and charts (needs the files in `data/`): `python app/
 
 ## Run the notebooks
 
-Open them in Google Colab or Jupyter. Notebook 1 needs `games.csv` and saves `cleaned_games.csv`, which Notebook 2 uses. Each notebook has the file path near the top.
+Open them in Google Colab or Jupyter. Notebook 1 needs `games.csv` and saves `cleaned_games.csv`, which Notebook 2 uses. Notebook 2 also reads `app/features.py` and three small files taken from the raw data (`peak_players.csv`, `playtime.csv`, `extra_inputs.csv`), which are not in the repository.
 
 ## Limitations
 
@@ -80,7 +82,7 @@ Open them in Google Colab or Jupyter. Notebook 1 needs `games.csv` and saves `cl
 
 ## Status
 
-The notebooks cover cleaning, EDA, extraction and the five models. Feature selection and engineering results are shown in the app and still need to be added to the notebooks.
+The notebooks cover cleaning, EDA, extraction, the five models, feature selection, feature engineering and the final model. Some cells still need to be run to show their output.
 
 ## Deployment
 

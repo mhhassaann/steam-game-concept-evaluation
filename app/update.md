@@ -1,6 +1,10 @@
 **Goal:** estimate, before launch, whether a game concept is likely to be well received on Steam (at least 80% positive reviews, among games with 50 or more reviews).
 
-**Latest: 7 December 2026**
+**Latest: 8 December 2026**
+
+Random Forest was also tested with the description words. Cross-validation ROC-AUC was **0.7493**, against 0.7546 without them and 0.7547 for Logistic Regression. Its training score reached 0.9815, so it overfits heavily. Its settings were not retuned for the words. **The model is unchanged.**
+
+**7 December 2026**
 
 We tried to improve the model further. All scores below are cross-validation ROC-AUC on the training data; the test set was not used.
 

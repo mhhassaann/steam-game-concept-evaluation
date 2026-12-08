@@ -54,7 +54,7 @@ Logistic Regression was chosen because every input has a readable weight and it 
 
 The final model overfits more. Its training score of 0.831 is slightly inflated, because a training game can count itself among its similar games when scored again; computed without that it is 0.817.
 
-Later checks (cross-validation on training data) did not change the model: similar games' playtime and five extra store details added nothing, and Gradient Boosting on the newer inputs was not clearly better (0.751 with description words, 0.758 without, against 0.755). Only these two algorithms were compared on the final inputs.
+Later checks (cross-validation on training data) did not change the model: similar games' playtime and five extra store details added nothing, and neither tree model was clearly better on the newer inputs. With the description words Gradient Boosting scored 0.751 and Random Forest 0.749, against 0.755 for Logistic Regression; without them they scored 0.758 and 0.755. Only these three algorithms were compared on the final inputs.
 
 ## Run the app locally
 

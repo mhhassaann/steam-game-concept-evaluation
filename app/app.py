@@ -452,8 +452,8 @@ def page_overview():
         "- No single number (price, achievements, languages) predicts reception well on its own.\n"
         "- Adding how similar games were received, and the description words, raised test ROC-AUC from 0.745 to "
         "0.765, at the cost of more overfitting.\n"
-        "- Similar games' playtime and five extra store details added nothing, and Gradient Boosting did not clearly "
-        "beat Logistic Regression on the final inputs.\n"
+        "- Similar games' playtime and five extra store details added nothing, and neither Gradient Boosting nor "
+        "Random Forest clearly beat Logistic Regression.\n"
         "- Games close to the 80% line are the hardest to classify.")
 
 
@@ -531,10 +531,11 @@ def page_models():
                    "over similar past games, because a game's own values exist only after launch. The five extra "
                    "store details are description length, screenshots, website, support email and release month. For "
                    "playtime, Gradient Boosting was run without the description words.")
-        plate("", "Gradient Boosting checked again", "It scored highest in the first round, so it was tried again.")
+        plate("", "Tree models checked again", "They scored highest in the first round, so they were tried again.")
         table(results["boosting_check"], {"CV ROC-AUC": "%.4f"})
-        st.write("Description words did not help Gradient Boosting. Its best result is only 0.003 above Logistic "
-                 "Regression, too little to give up the explanation of each score, so the model was not changed.")
+        st.write("Description words did not help Gradient Boosting or Random Forest, and both overfitted far more than "
+                 "Logistic Regression with them. The best tree result is only 0.003 above Logistic Regression, too "
+                 "little to give up the explanation of each score, so the model was not changed.")
     elif section == "Final model":
         plate("", "Final model: Logistic Regression",
               f"{info['inputs']:,} inputs: the first 382, the good rate of the {info['neighbours']} most similar "
@@ -590,7 +591,7 @@ def page_limits():
             "\"Similar games\" can include games released **later** than a comparable past launch.",
             "The test games were also looked at in earlier experiments, before the split was reorganised.",
             "The final model **overfits** more than the first one (ROC-AUC 0.82 on training, 0.77 on test).",
-            "On the final inputs only Logistic Regression and Gradient Boosting were compared, not all five."],
+            "On the final inputs only Logistic Regression, Gradient Boosting and Random Forest were compared."],
     }
     for title, items in limits.items():
         st.markdown(f"#### {title}")
@@ -627,7 +628,7 @@ def page_update():
     st.bar_chart(engineering.assign(Input=engineering["Experiment"].map(short)), x="Input", y="Change",
                  horizontal=True, sort=False, color="#2f5d8a")
     st.caption("Only similar games and description words were worth adding.")
-    plate("", "Gradient Boosting checked again", "")
+    plate("", "Tree models checked again", "")
     table(results["boosting_check"], {"CV ROC-AUC": "%.4f"})
     plate("", "Final model on the test set", "")
     table(results["confusion_matrix"])

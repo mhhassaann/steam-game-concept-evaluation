@@ -442,7 +442,7 @@ In the first round, Logistic Regression was wrong on 31.9% of test games: 44.6% 
 
 ## 13.1 Choice
 
-**Logistic Regression** was chosen. Gradient Boosting scored about 0.02 higher in the first round, but Logistic Regression barely overfitted and gives a weight for every input, which the application needs to explain a score. After feature engineering the gap closed: on the newer inputs Gradient Boosting scored 0.751 with the description words and 0.758 without, against 0.755 for Logistic Regression.
+**Logistic Regression** was chosen. Gradient Boosting scored about 0.02 higher in the first round, but Logistic Regression barely overfitted and gives a weight for every input, which the application needs to explain a score. After feature engineering the gap closed: on the newer inputs Gradient Boosting scored 0.751 with the description words and 0.758 without, against 0.755 for Logistic Regression. Random Forest was also tested with the description words: its cross-validation score was 0.7493, against 0.7546 without them, while its training score reached 0.9815, a sign of heavy overfitting. Its settings were not retuned for the new inputs.
 
 The final model uses 5,383 inputs (382 original features, the similar-games rate and 5,000 words) with C=0.3. The settings were fixed before the final test evaluation.
 
